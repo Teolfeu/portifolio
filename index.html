@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teolfeu Moraes · Portfolio</title>
+  <style>
+    :root {
+      --accent: #d14836;
+      --scale: 1;
+      --density: 1;
+      --motion-mult: 1;
+
+      /* Brutalist light */
+      --bg:      oklch(96% 0.004 100);
+      --surface: oklch(100% 0 0);
+      --fg:      oklch(15% 0.02 100);
+      --muted:   oklch(40% 0.02 100);
+      --border:  oklch(15% 0.02 100);
+
+      --font-display: 'Times New Roman', 'Iowan Old Style', Georgia, serif;
+      --font-body: ui-monospace, 'IBM Plex Mono', 'JetBrains Mono', Menlo, monospace;
+    }
+    [data-mode="dark"] {
+      --bg:      oklch(15% 0.02 100);
+      --surface: oklch(20% 0.015 100);
+      --fg:      oklch(96% 0.004 100);
+      --muted:   oklch(60% 0.015 100);
+      --border:  oklch(96% 0.004 100);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --motion-mult: 0; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: calc(15px * var(--scale));
+      line-height: 1.55;
+      transition: background calc(220ms * var(--motion-mult)) ease,
+                  color calc(220ms * var(--motion-mult)) ease;
+      -webkit-font-smoothing: auto;
+    }
+
+    /* ============ Containers ============ */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 calc(32px * var(--density));
+    }
+    section { padding: calc(80px * var(--density)) 0; }
+    .section-hr {
+      border: 0;
+      border-top: 2px solid var(--border);
+      margin: 0;
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+
+    /* ============ Nav ============ */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(24px * var(--density)) 0;
+      border-bottom: 2px solid var(--border);
+      font-family: var(--font-body);
+      font-size: calc(12px * var(--scale));
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: calc(22px * var(--scale));
+      letter-spacing: -0.01em;
+      text-transform: none;
+      font-weight: 700;
+      transition: color calc(220ms * var(--motion-mult)) ease;
+    }
+    .nav-links { display: flex; gap: calc(24px * var(--density)); }
+    .nav-links a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      transition: color calc(180ms * var(--motion-mult)) ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ============ Hero ============ */
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: calc(48px * var(--density));
+      align-items: start;
+      padding: calc(120px * var(--density)) 0 calc(100px * var(--density));
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: calc(24px * var(--density));
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: calc(11px * var(--scale));
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color calc(220ms * var(--motion-mult)) ease;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(calc(48px * var(--scale)), 10vw, calc(140px * var(--scale)));
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .hero-role {
+      font-family: var(--font-body);
+      font-size: calc(17px * var(--scale));
+      color: var(--muted);
+      max-width: 42ch;
+      line-height: 1.55;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(10px * var(--density));
+      font-family: var(--font-body);
+      font-size: calc(13px * var(--scale));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: color calc(180ms * var(--motion-mult)) ease;
+    }
+    .hero-cta:hover { color: var(--accent); }
+
+    /* ============ Terminal ============ */
+    .terminal {
+      border: 2px solid var(--border);
+      background: oklch(14% 0.015 240);
+      overflow: hidden;
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    [data-mode="dark"] .terminal {
+      background: oklch(10% 0.012 240);
+    }
+    .term-bar {
+      display: flex;
+      align-items: center;
+      gap: calc(10px * var(--density));
+      padding: calc(8px * var(--density)) calc(12px * var(--density));
+      background: oklch(22% 0.01 240);
+      border-bottom: 2px solid var(--border);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    [data-mode="dark"] .term-bar {
+      background: oklch(16% 0.008 240);
+    }
+    .term-dots {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .term-dot {
+      width: 10px; height: 10px;
+      border-radius: 0;
+      border: 1px solid oklch(50% 0.02 240);
+    }
+    .term-dot--close { background: oklch(48% 0.16 25); }
+    .term-dot--min  { background: oklch(64% 0.13 85); }
+    .term-dot--max  { background: oklch(52% 0.15 145); }
+    .term-title {
+      font-size: calc(10px * var(--scale));
+      letter-spacing: 0.12em;
+      color: oklch(62% 0.015 240);
+    }
+    .term-body {
+      padding: calc(16px * var(--density));
+      min-height: calc(240px * var(--density));
+      font-size: calc(12.5px * var(--scale));
+      line-height: 1.7;
+      color: oklch(88% 0.008 240);
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-body);
+    }
+    .term-prompt {
+      color: var(--accent);
+      user-select: none;
+    }
+    .term-cmd {
+      color: oklch(92% 0.008 240);
+    }
+    .term-output {
+      color: oklch(72% 0.012 240);
+    }
+    .term-em {
+      color: var(--accent);
+    }
+    .term-cursor {
+      display: inline-block;
+      width: 7px;
+      height: calc(14px * var(--scale));
+      background: oklch(88% 0.008 240);
+      vertical-align: text-bottom;
+      margin-left: 1px;
+      animation: term-blink calc(800ms * var(--motion-mult)) step-end infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .term-cursor { animation: none; opacity: 1; }
+    }
+    @keyframes term-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ============ Projects ============ */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: calc(16px * var(--density));
+      margin-bottom: calc(48px * var(--density));
+    }
+    .section-num {
+      font-family: var(--font-display);
+      font-size: calc(18px * var(--scale));
+      font-weight: 700;
+      color: var(--accent);
+      transition: color calc(220ms * var(--motion-mult)) ease;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(42px * var(--scale));
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 3fr 1.1fr;
+      gap: calc(28px * var(--density));
+    }
+    @media (max-width: 860px) {
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    .project-main {
+      border: 2px solid var(--border);
+      padding: calc(20px * var(--density));
+      background: var(--surface);
+      transition: background calc(220ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .project-main .prj-tag {
+      font-family: var(--font-body);
+      font-size: calc(10px * var(--scale));
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: calc(16px * var(--density));
+    }
+    .project-main .prj-image {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: calc(16px * var(--density));
+      background: var(--bg);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .project-main .prj-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .project-main .prj-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(26px * var(--scale));
+      letter-spacing: -0.015em;
+      margin-bottom: calc(8px * var(--density));
+    }
+    .project-main .prj-desc {
+      font-family: var(--font-body);
+      font-size: calc(13px * var(--scale));
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 48ch;
+    }
+    .project-secondary {
+      display: flex;
+      flex-direction: column;
+      gap: calc(28px * var(--density));
+    }
+    .project-mini {
+      border: 2px solid var(--border);
+      padding: calc(16px * var(--density));
+      background: var(--surface);
+      transition: background calc(220ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .project-mini .prj-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(18px * var(--scale));
+      letter-spacing: -0.01em;
+      margin-bottom: calc(4px * var(--density));
+    }
+    .project-mini .prj-desc {
+      font-family: var(--font-body);
+      font-size: calc(12px * var(--scale));
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .project-mini .prj-tag {
+      font-family: var(--font-body);
+      font-size: calc(10px * var(--scale));
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: calc(10px * var(--density));
+      transition: color calc(220ms * var(--motion-mult)) ease;
+    }
+
+    /* ============ About ============ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: calc(56px * var(--density));
+    }
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+    .about-text {
+      font-family: var(--font-body);
+      font-size: calc(14px * var(--scale));
+      line-height: 1.7;
+      color: var(--fg);
+    }
+    .about-text p { margin-bottom: calc(16px * var(--density)); }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .skills-list {
+      list-style: none;
+      border: 2px solid var(--border);
+      padding: calc(20px * var(--density));
+      background: var(--surface);
+      transition: background calc(220ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .skills-list li {
+      font-family: var(--font-body);
+      font-size: calc(12px * var(--scale));
+      letter-spacing: 0.08em;
+      padding: calc(8px * var(--density)) 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .skills-list li:last-child { border-bottom: 0; }
+    .skills-list .skill-cat {
+      color: var(--accent);
+      transition: color calc(220ms * var(--motion-mult)) ease;
+    }
+    .skills-list .skill-tags {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ============ Contact ============ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: calc(48px * var(--density));
+    }
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    .contact-info {
+      font-family: var(--font-body);
+      font-size: calc(13px * var(--scale));
+      line-height: 1.7;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: calc(12px * var(--density));
+    }
+    .contact-info a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      transition: color calc(180ms * var(--motion-mult)) ease;
+    }
+    .contact-info a:hover { color: var(--accent); }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: calc(16px * var(--density));
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: calc(14px * var(--density)) calc(16px * var(--density));
+      border: 2px solid var(--border);
+      border-radius: 0;
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: calc(13px * var(--scale));
+      outline: none;
+      transition: background calc(220ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease,
+                  color calc(220ms * var(--motion-mult)) ease;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+    .contact-form textarea { min-height: calc(120px * var(--density)); resize: vertical; }
+    .contact-form button {
+      align-self: flex-start;
+      padding: calc(14px * var(--density)) calc(28px * var(--density));
+      border: 2px solid var(--fg);
+      border-radius: 0;
+      background: transparent;
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: calc(12px * var(--scale));
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color calc(180ms * var(--motion-mult)) ease,
+                  border-color calc(180ms * var(--motion-mult)) ease;
+    }
+    .contact-form button:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============ Footer ============ */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: calc(12px * var(--density));
+      padding: calc(28px * var(--density)) 0;
+      font-family: var(--font-body);
+      font-size: calc(10px * var(--scale));
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       PANEL
+       ========================================================= */
+    .tw-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      width: 280px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 0;
+      font-family: var(--font-body);
+      transition: transform calc(220ms * var(--motion-mult)) cubic-bezier(.2,.8,.2,1),
+                  opacity calc(220ms * var(--motion-mult)) ease,
+                  background calc(220ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-panel.tw-hidden {
+      transform: translateX(calc(100% + 32px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .tw-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--border);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-head .ttl {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tw-head .toggle {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--muted);
+      width: 24px; height: 24px;
+      border-radius: 0;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 12px;
+      padding: 0;
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-head .toggle:hover { color: var(--fg); }
+    .tw-body { padding: 14px 18px 18px; }
+    .tw-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .tw-row:last-child { margin-bottom: 0; }
+    .tw-row .lbl {
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tw-seg {
+      display: flex;
+      border: 2px solid var(--border);
+      border-radius: 0;
+      overflow: hidden;
+      background: var(--bg);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-seg button {
+      flex: 1;
+      padding: 7px 8px;
+      background: transparent;
+      border: 0;
+      border-left: 2px solid var(--border);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color calc(180ms * var(--motion-mult)) ease,
+                  background calc(180ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-seg button:first-child { border-left: 0; }
+    .tw-seg button:hover { color: var(--fg); }
+    .tw-seg button[aria-pressed='true'] {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: inset 0 -3px 0 var(--accent);
+    }
+    .tw-swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .tw-swatch {
+      width: 100%; aspect-ratio: 1;
+      border: 2px solid transparent;
+      border-radius: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: transform calc(160ms * var(--motion-mult)) ease,
+                  border-color calc(160ms * var(--motion-mult)) ease;
+    }
+    .tw-swatch:hover { transform: scale(1.06); }
+    .tw-swatch[aria-pressed='true'] { border-color: var(--fg); }
+    .tw-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      border-top: 2px solid var(--border);
+      font-family: var(--font-body);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-foot button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+    }
+    .tw-foot button:hover { color: var(--fg); }
+    kbd {
+      font-family: var(--font-body);
+      font-size: 9px;
+      padding: 2px 5px;
+      border: 2px solid var(--border);
+      border-radius: 0;
+      color: var(--fg);
+      transition: border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-restore {
+      position: fixed;
+      top: 16px; right: 16px;
+      z-index: 100;
+      width: 36px; height: 36px;
+      border-radius: 0;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform calc(180ms * var(--motion-mult)) ease,
+                  border-color calc(220ms * var(--motion-mult)) ease;
+    }
+    .tw-restore:hover { transform: scale(1.06); }
+    .tw-restore.tw-show { display: flex; }
+
+    @media (max-width: 720px) {
+      .tw-panel { left: 16px; right: 16px; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Nav -->
+    <nav class="nav">
+      <span class="nav-logo">Teolfeu</span>
+      <div class="nav-links">
+        <a href="#work">Projetos</a>
+        <a href="#about">Sobre</a>
+        <a href="#contact">Contato</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Desenvolvedor Full-Stack &amp; SaaS Founder</div>
+        <h1 class="hero-name">Teolfeu<br>Moraes</h1>
+        <p class="hero-role">Crio aplicações web e mobile de alta performance — de SaaS com pagamentos e assinaturas a apps nativos Android com Capacitor. Experiência internacional de 1 ano em Dublin, fundador do Calc3D.</p>
+        <a href="#contact" class="hero-cta">Entre em contato →</a>
+      </div>
+      <aside class="terminal" id="hero-terminal">
+        <div class="term-bar">
+          <span class="term-dots">
+            <span class="term-dot term-dot--close"></span>
+            <span class="term-dot term-dot--min"></span>
+            <span class="term-dot term-dot--max"></span>
+          </span>
+          <span class="term-title">terminal — teolfeu@portfolio</span>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </aside>
+    </header>
+
+    <hr class="section-hr">
+
+    <!-- Projects -->
+    <section id="work">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Projetos</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-main">
+          <div class="prj-tag">Destaque — calc3d.com.br</div>
+          <div class="prj-image"><img src="mos2w8qc-image.png" alt="Calc3D — Dashboard BI" loading="lazy"></div>
+          <h3 class="prj-title">Calc3D · CRM/ERP para Impressão 3D</h3>
+          <p class="prj-desc">Plataforma SaaS completa para precificação, vendas, produção, estoque e gestão financeira de negócios de manufatura aditiva. Calculadora de preços, CRM de vendas, dashboard BI, controle de recebíveis parcelados, estoque de filamentos e peças prontas. Stack: React 19, TypeScript, Vite, Tailwind CSS, Firebase Auth/Firestore/Functions, Mercado Pago e Stripe com webhooks e assinaturas.</p>
+        </article>
+        <div class="project-secondary">
+          <article class="project-mini">
+            <div class="prj-tag">SaaS Mobile · Google Play</div>
+            <h3 class="prj-title">Precifica 3D</h3>
+            <p class="prj-desc">App híbrido Web/Android via Capacitor. Código único para PWA e nativo. Orçamentos em PDF client-side, gráficos de ROI, build offline, deploy completo na Google Play Store com assinatura APK/AAB.</p>
+          </article>
+          <article class="project-mini">
+            <div class="prj-tag">IA · Em desenvolvimento</div>
+            <h3 class="prj-title">Impulsa.ai</h3>
+            <p class="prj-desc">SaaS de automação de marketing local com IA Generativa. Criação automática de legendas e respostas a avaliações via LLMs (OpenAI/Gemini), engenharia de prompt e arquitetura multi-tenant.</p>
+          </article>
+          <article class="project-mini">
+            <div class="prj-tag">DevOps · Infraestrutura</div>
+            <h3 class="prj-title">Servidores Linux &amp; Virtualização</h3>
+            <p class="prj-desc">Administração de VPS Debian, containerização com Docker, proxy reverso Nginx, firewall e Fail2Ban. Scripts Shell/Bash para backups automáticos em nuvem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-hr">
+
+    <!-- About + Skills -->
+    <section id="about">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Sobre</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Comecei a programar em 2014, na UFES, e desde então acumulei experiência prática em todo o ciclo de vida de software — da arquitetura ao deploy. Hoje curso Engenharia de Computação na UNIVESP e mantenho o Calc3D, meu SaaS para gestão de negócios de impressão 3D.</p>
+          <p>Passei 1 ano em Dublin, na Irlanda (2019–2020), focado em imersão cultural e domínio do inglês — uma experiência que me deu adaptabilidade para trabalhar em ambientes globais e me comunicar com times diversos.</p>
+          <p>Também passei pela UFU (2015–2019), onde aprofundei minha base em sistemas. Hoje estou baseado em Porto Ferreira, SP, e trabalho remotamente com stacks modernas: React, TypeScript, Firebase, Capacitor e integrações de pagamento com Mercado Pago e Stripe.</p>
+        </div>
+        <ul class="skills-list">
+          <li><span class="skill-cat">Front-end</span><span class="skill-tags">React 19 / TypeScript / Tailwind CSS / Vite</span></li>
+          <li><span class="skill-cat">Mobile</span><span class="skill-tags">Capacitor / PWA / Android Studio / Gradle</span></li>
+          <li><span class="skill-cat">Back-end</span><span class="skill-tags">Firebase Auth &amp; Firestore / Node.js / REST</span></li>
+          <li><span class="skill-cat">Pagamentos</span><span class="skill-tags">Mercado Pago / Stripe / Webhooks</span></li>
+          <li><span class="skill-cat">IA</span><span class="skill-tags">LLMs (OpenAI/Gemini) / Engenharia de Prompt</span></li>
+          <li><span class="skill-cat">DevOps</span><span class="skill-tags">Docker / Containers / Linux Debian / Nginx / Git / CLI</span></li>
+          <li><span class="skill-cat">Idiomas</span><span class="skill-tags">Português nativo · Inglês avançado</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="section-hr">
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Contato</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Aberto a projetos, consultoria e oportunidades full-stack. Costumo responder em até 24h.</p>
+          <p>Email: <a href="mailto:teolfeu@gmail.com">teolfeu@gmail.com</a></p>
+          <p>Site: <a href="https://calc3d.com.br" target="_blank" rel="noopener">calc3d.com.br</a></p>
+          <p>GitHub: <a href="https://github.com/teolfeu" target="_blank" rel="noopener">github.com/teolfeu</a></p>
+          <p>LinkedIn: <a href="https://linkedin.com/in/teolfeu" target="_blank" rel="noopener">linkedin.com/in/teolfeu</a></p>
+          <p>WhatsApp: <a href="https://wa.me/5519995139699" target="_blank" rel="noopener">+55 19 99513-9699</a></p>
+          <p>Localização: Porto Ferreira, SP · Brasil</p>
+        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="Nome" required>
+          <input type="email" placeholder="Email" required>
+          <textarea placeholder="Mensagem"></textarea>
+          <button type="submit">Enviar →</button>
+        </form>
+      </div>
+    </section>
+
+    <hr class="section-hr">
+
+    <footer class="footer">
+      <span>Teolfeu Moraes — 2026</span>
+      <span>calc3d.com.br · Porto Ferreira, SP</span>
+    </footer>
+  </div>
+
+  <!-- ============ Tweak panel ============ -->
+  <aside class="tw-panel" id="tw-panel" aria-label="Tweak panel">
+    <header class="tw-head">
+      <span class="ttl">Tweaks</span>
+      <button class="toggle" id="tw-close" aria-label="Hide panel" title="Hide (T)">×</button>
+    </header>
+    <div class="tw-body">
+      <div class="tw-row">
+        <span class="lbl">Accent</span>
+        <div class="tw-swatches" id="tw-accent" role="radiogroup" aria-label="Accent color"></div>
+      </div>
+      <div class="tw-row">
+        <span class="lbl">Mode</span>
+        <div class="tw-seg" id="tw-mode" role="radiogroup" aria-label="Color mode">
+          <button data-val="light" aria-pressed="true">Light</button>
+          <button data-val="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <div class="tw-row">
+        <span class="lbl">Type scale</span>
+        <div class="tw-seg" id="tw-scale" role="radiogroup" aria-label="Type scale">
+          <button data-val="0.85" aria-pressed="false">Compact</button>
+          <button data-val="1" aria-pressed="true">Normal</button>
+          <button data-val="1.15" aria-pressed="false">Generous</button>
+        </div>
+      </div>
+      <div class="tw-row">
+        <span class="lbl">Density</span>
+        <div class="tw-seg" id="tw-density" role="radiogroup" aria-label="Density">
+          <button data-val="0.75" aria-pressed="false">Tight</button>
+          <button data-val="1" aria-pressed="true">Normal</button>
+          <button data-val="1.4" aria-pressed="false">Roomy</button>
+        </div>
+      </div>
+    </div>
+    <footer class="tw-foot">
+      <span><kbd>T</kbd> hide · <kbd>R</kbd> reset</span>
+      <button id="tw-reset" type="button">Reset</button>
+    </footer>
+  </aside>
+
+  <button class="tw-restore" id="tw-restore" aria-label="Show panel" title="Show panel (T)">T</button>
+
+  <script>
+    const STORAGE_KEY = 'tweaks-portfolio-brutalist';
+
+    const ACCENT_PRESETS = [
+      { id: 'rust',     val: '#d14836' },
+      { id: 'cobalt',   val: '#2563eb' },
+      { id: 'lime',     val: '#65a30d' },
+      { id: 'plum',     val: '#9333ea' },
+      { id: 'graphite', val: '#3a3a3a' },
+    ];
+
+    const DEFAULTS = {
+      accent: ACCENT_PRESETS[0].val,
+      mode: 'light',
+      scale: 1,
+      density: 1,
+    };
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULTS };
+        return { ...DEFAULTS, ...JSON.parse(raw) };
+      } catch { return { ...DEFAULTS }; }
+    }
+    function save(s) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {}
+    }
+
+    function applyState(s) {
+      const r = document.documentElement;
+      r.style.setProperty('--accent', s.accent);
+      r.style.setProperty('--scale', s.scale);
+      r.style.setProperty('--density', s.density);
+      r.setAttribute('data-mode', s.mode);
+      paintAccent(s.accent);
+      paintSeg('tw-mode', s.mode);
+      paintSeg('tw-scale', String(s.scale));
+      paintSeg('tw-density', String(s.density));
+    }
+    function paintAccent(val) {
+      document.querySelectorAll('#tw-accent button').forEach((b) =>
+        b.setAttribute('aria-pressed', b.dataset.val === val ? 'true' : 'false'),
+      );
+    }
+    function paintSeg(id, val) {
+      document.querySelectorAll('#' + id + ' button').forEach((b) =>
+        b.setAttribute('aria-pressed', b.dataset.val === val ? 'true' : 'false'),
+      );
+    }
+
+    function buildAccent(state) {
+      const host = document.getElementById('tw-accent');
+      host.innerHTML = '';
+      for (const p of ACCENT_PRESETS) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tw-swatch';
+        b.dataset.val = p.val;
+        b.setAttribute('aria-label', p.id);
+        b.style.background = p.val;
+        b.addEventListener('click', () => {
+          state.accent = p.val;
+          save(state); applyState(state);
+        });
+        host.appendChild(b);
+      }
+    }
+    function bindSeg(id, key, parser) {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-val]');
+        if (!btn) return;
+        state[key] = parser ? parser(btn.dataset.val) : btn.dataset.val;
+        save(state); applyState(state);
+      });
+    }
+
+    const state = load();
+    buildAccent(state);
+    bindSeg('tw-mode', 'mode');
+    bindSeg('tw-scale', 'scale', parseFloat);
+    bindSeg('tw-density', 'density', parseFloat);
+    applyState(state);
+
+    const panel = document.getElementById('tw-panel');
+    const restore = document.getElementById('tw-restore');
+    function setPanelVisible(v) {
+      panel.classList.toggle('tw-hidden', !v);
+      restore.classList.toggle('tw-show', !v);
+    }
+    document.getElementById('tw-close').addEventListener('click', () => setPanelVisible(false));
+    restore.addEventListener('click', () => setPanelVisible(true));
+    document.getElementById('tw-reset').addEventListener('click', () => {
+      Object.assign(state, DEFAULTS);
+      save(state); applyState(state);
+    });
+
+    addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.matches('input, textarea, select, [contenteditable]')) return;
+      if (e.key === 't' || e.key === 'T') {
+        e.preventDefault();
+        setPanelVisible(panel.classList.contains('tw-hidden'));
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        Object.assign(state, DEFAULTS);
+        save(state); applyState(state);
+      }
+    });
+
+    /* ========== Terminal animation ========== */
+    (function(){
+      const body = document.getElementById('term-body');
+      if (!body) return;
+
+      const SCRIPT = [
+        { t: 'cmd',    s: 'whoami' },
+        { t: 'out',    s: 'Teolfeu Moraes' },
+        { t: 'blank' },
+        { t: 'cmd',    s: 'cat about.txt' },
+        { t: 'out',    s: 'Desenvolvedor Full-Stack focado em' },
+        { t: 'out',    s: 'aplicações web e mobile de alta' },
+        { t: 'out',    s: 'performance. Especializado em React,' },
+        { t: 'out',    s: 'TypeScript, Vite e Capacitor para' },
+        { t: 'out',    s: 'deploy Android nativo.' },
+        { t: 'blank' },
+        { t: 'cmd',    s: 'ls -la projetos/' },
+        { t: 'out',    s: 'drwxr-xr-x  calc3d         CRM/ERP SaaS para impressão 3D' },
+        { t: 'out',    s: 'drwxr-xr-x  precifica-3d   App híbrida de precificação' },
+        { t: 'out',    s: 'drwxr-xr-x  impulsa-ai     SaaS de automação de marketing' },
+        { t: 'blank' },
+        { t: 'cmd',    s: 'uptime' },
+        { t: 'out',    s: '12:34  up 8 anos, escrevendo código desde 2014' },
+        { t: 'blank' },
+      ];
+
+      function getMotionMult() {
+        const v = getComputedStyle(document.documentElement).getPropertyValue('--motion-mult').trim();
+        const n = parseFloat(v);
+        return isNaN(n) ? 1 : n;
+      }
+
+      function ms(base) {
+        const m = getMotionMult();
+        if (m === 0) return 0; // instant
+        return base / Math.max(m, 0.2);
+      }
+
+      let raf = null;
+      let loopTimer = null;
+      let running = false;
+
+      function run() {
+        if (raf) { clearTimeout(raf); raf = null; }
+        if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+        running = true;
+        body.innerHTML = '';
+        const frag = document.createDocumentFragment();
+
+        const linesEls = [];
+        for (const item of SCRIPT) {
+          let el;
+          if (item.t === 'cmd') {
+            el = document.createElement('div');
+            el.className = 'term-cmd-line';
+            const span = document.createElement('span');
+            span.className = 'term-prompt';
+            span.textContent = '$ ';
+            el.appendChild(span);
+            const txt = document.createTextNode(item.s);
+            el.appendChild(txt);
+          } else if (item.t === 'out') {
+            el = document.createElement('div');
+            el.className = 'term-output';
+            el.textContent = item.s;
+          } else {
+            el = document.createElement('div');
+            el.className = 'term-blank';
+            el.innerHTML = '&nbsp;';
+          }
+          frag.appendChild(el);
+          linesEls.push(el);
+        }
+
+        // cursor element at the end
+        const cursor = document.createElement('span');
+        cursor.className = 'term-cursor';
+        cursor.textContent = '\u00A0';
+        const lastLine = linesEls[linesEls.length - 1];
+        lastLine.appendChild(cursor);
+
+        body.appendChild(frag);
+
+        const allTextNodes = [];
+        const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          // skip the cursor's nbsp text node
+          if (node.parentElement === cursor) continue;
+          allTextNodes.push(node);
+        }
+
+        const totalChars = allTextNodes.reduce((sum, tn) => sum + tn.length, 0);
+
+        if (getMotionMult() === 0 || totalChars === 0) {
+          cursor.style.display = 'inline-block';
+          scheduleLoop();
+          return;
+        }
+
+        // hide all text initially
+        const fullTexts = allTextNodes.map(tn => tn.textContent);
+        for (const tn of allTextNodes) tn.textContent = '';
+        cursor.style.display = 'none';
+
+        let charIdx = 0;
+        const CHAR_MS = 28;
+        const BLANK_MS = 220;
+        const CHAR_VARIANCE = 0.45;
+
+        function nextChar() {
+          if (!running) return;
+          if (charIdx >= totalChars) {
+            cursor.style.display = 'inline-block';
+            scheduleLoop();
+            return;
+          }
+
+          let offset = charIdx;
+          for (let i = 0; i < allTextNodes.length; i++) {
+            const tn = allTextNodes[i];
+            const full = fullTexts[i];
+            if (offset < full.length) {
+              tn.textContent = full.slice(0, offset + 1);
+              break;
+            }
+            offset -= full.length;
+            tn.textContent = full;
+          }
+
+          charIdx++;
+
+          const isBlank = linesEls.some((el, ei) => {
+            if (el.classList.contains('term-blank')) {
+              let start = 0;
+              for (let k = 0; k < ei; k++) {
+                const prev = SCRIPT[k];
+                if (prev.t === 'cmd' || prev.t === 'out') start += prev.s.length;
+              }
+              return charIdx === start;
+            }
+            return false;
+          });
+
+          const delay = isBlank ? ms(BLANK_MS) : ms(CHAR_MS * (0.5 + Math.random() * CHAR_VARIANCE));
+
+          raf = setTimeout(nextChar, delay);
+        }
+
+        raf = setTimeout(nextChar, ms(320));
+      }
+
+      function scheduleLoop() {
+        if (!running) return;
+        loopTimer = setTimeout(() => {
+          run();
+        }, ms(4200));
+      }
+
+      run();
+    })();
+  </script>
+</body>
+</html>
